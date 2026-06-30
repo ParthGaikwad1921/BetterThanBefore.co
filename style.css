@@ -1,0 +1,637 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+html {
+  scroll-behavior: auto;
+}
+html,
+body {
+  height: 100%;
+  width: 100%;
+  background-color: #f7f7f7;
+  overflow-x: hidden;
+}
+img {
+  will-change: transform;
+}
+/* blackmenu */
+#blackmenu {
+  height: 100vh;
+  width: 100vw;
+  position: fixed;
+  top: 0;
+  opacity: 1;
+  background-color: black;
+  z-index: 999;
+  display: flex;
+  align-items: flex-end;
+  font-size: 10px;
+  gap: 10vw;
+  font-family: "Overpass";
+  transform: translateY(-100%);
+}
+.blackMenu-part1 {
+  display: flex;
+  padding: 30px;
+  gap: 0.5vw;
+  flex-direction: column;
+}
+.blackMenu-part1 h4 {
+  margin-bottom: 2vw;
+  color: grey;
+}
+.blackMenu-part1 a,
+h4 {
+  color: #fff;
+  opacity: 1;
+}
+.blackMenu-part1 a:hover{
+  color: grey;
+}
+.blackMenu-part2 {
+  display: flex;
+  gap: 0.3vw;
+}
+.blackMenu-part2-subpart1 {
+  display: flex;
+  padding: 30px;
+  gap: 0.5vw;
+  flex-direction: column;
+}
+.blackMenu-part2-subpart1 h4 {
+  margin-bottom: 2vw;
+  color: grey;
+}
+.blackMenu-part2-subpart1 {
+  margin-bottom: 3vw;
+}
+.blackMenu-part2-subpart1 a,
+h4 {
+  color: #fff;
+  opacity: 1;
+}
+.blackMenu-part2-subpart1 a:hover{
+  color: grey;
+}
+.blackMenu-part2-subpart2 {
+  display: flex;
+  padding: 30px;
+  gap: 0.5vw;
+  flex-direction: column;
+}
+.blackMenu-part2-subpart2 {
+  margin-bottom: 4vw;
+}
+.blackMenu-part2-subpart2 h4 {
+  margin-bottom: 2vw;
+  color: grey;
+}
+.blackMenu-part2-subpart2 a,
+h4 {
+  color: #fff;
+  opacity: 1;
+}
+.blackMenu-part2-subpart2 a:hover{
+  color: grey;
+}
+.blackMenu-part3 {
+  height: 80vh;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  position: relative;
+  margin-left: 19vw;
+}
+.blackMenu-part3 h1 {
+  font-size: 30px;
+  font-family: futura;
+  opacity: 1;
+}
+.blackMenu-part3 h1 {
+  color: #fff;
+}
+/* navbar  */
+svg {
+  display: block;
+  z-index: 1000;
+}
+#navpart1 {
+  height: 90px;
+  overflow: hidden;
+}
+#nav {
+  width: 100%;
+  position: fixed;
+  z-index: 999;
+  padding: 0.5vw;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: rgba(255, 255, 255, 0.35);
+  backdrop-filter: blur(20px);
+  /* -webkit-backdrop-filter: blur(20px); */
+  border-radius: 5px;
+}
+#part2 {
+  display: flex;
+  justify-content: space-evenly;
+  gap: 20px;
+  font-size: 15px;
+  margin-bottom: 50px;
+  font-family: "Overpass";
+}
+a {
+  text-decoration: none;
+  color: black;
+}
+.part2nav {
+  display: flex;
+  justify-content: space-evenly;
+  align-items: center;
+  gap: 20px;
+  font-size: 15px;
+  height: 20px;
+  padding: 0px 25px;
+  margin-bottom: 25px;
+  /* background-color:#f7f7f7; */
+  border-radius: 20px;
+}
+/* cursor animation */
+#cursor {
+  height: 100px;
+  width: 100px;
+  background-color: rgb(0, 0, 0);
+  border-radius: 50%;
+  position: fixed;
+  pointer-events: none;
+  left: 0;
+  top: 0;
+  pointer-events: none;
+  z-index: 2;
+  mix-blend-mode: difference;
+  transform: translate(-50%, -50%) scale(0);
+}
+/*page 1 css*/
+.page1 {
+  min-height: 100vh;
+  width: 100vw;
+  position: relative;
+  padding-top: 25vh;
+  /* background-color: blanchedalmond; */
+}
+
+.page1 h1 {
+  font-size: 14vw;
+  font-weight: 900;
+  text-transform: uppercase;
+  font-family: futura;
+  line-height: 12vw;
+  padding: 0 1.5vw;
+  letter-spacing: -0.5vw;
+}
+.page1 span {
+  font-size: 14vw;
+  font-weight: 900;
+  text-transform: uppercase;
+  font-family: futura;
+  line-height: 12vw;
+  padding: 0 1.5vw;
+  letter-spacing: -0.5vw;
+  display: inline-block;
+}
+#video-container {
+  height: 100vh;
+  width: 100%;
+  padding: 0 1vw;
+  position: relative;
+}
+#video-container video {
+  height: 100%;
+  width: 100%;
+  object-fit: cover;
+}
+.play {
+  padding: 2vw;
+  position: fixed;
+  background-color: black;
+  color: #fff;
+  border-radius: 50%;
+  font-family: futura;
+  font-weight: 200;
+  opacity: 0;
+  scale: 0;
+}
+
+/*page 2 css*/
+#page2 {
+  height: 100vh;
+  width: 100%;
+  position: relative;
+  display: flex;
+  gap: 2vw;
+  padding: 5vw 1vw;
+}
+.elem-page2 {
+  height: 100%;
+  width: 32vw;
+  overflow: hidden;
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.elem-page2 img {
+  height: 100%;
+  width: 100%;
+  object-fit: cover;
+  scale: 1.2;
+}
+
+/* columns in page2 img */
+.columns {
+  height: 30px;
+  background: rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(15px);
+  z-index: 9;
+  position: absolute;
+  width: 20vw;
+  border-radius: 15px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+
+  overflow: hidden;
+  transition: height 0.5s ease;
+}
+
+.columns h1 {
+  color: white;
+  padding: 8px;
+  font-size: 12px;
+  font-family: futura;
+}
+
+.columns p {
+  padding: 8px;
+  opacity: 0;
+  color: #fff;
+  transition: opacity 0.3s ease;
+}
+/* content  */
+.content {
+  min-height: 80vh;
+  width: 100%;
+  display: flex;
+  gap: 90px;
+  background-color: #f7f7f7;
+}
+.content h1 {
+  height: 100%;
+  padding: 40px 20px;
+  width: 1900px;
+  font-family: futura;
+  font-size: 30px;
+}
+.content p {
+  padding: 40px 40px 10px 40px;
+  width: 300px;
+  margin-bottom: 5px;
+  font-family: "Overpass";
+}
+.content h3 {
+  padding: 40px 40px 10px 40px;
+  font-size: 15px;
+  width: 150px;
+  display: inline-block;
+  /* text-decoration: underline; */
+  font-family: "Overpass";
+  border-bottom: 1px solid transparent;
+}
+
+/* page3 */
+#page3 {
+  min-height: 200vh;
+  width: 100%;
+  position: relative;
+  background-color: #f7f7f7;
+  display: flex;
+  flex-wrap: wrap;
+  padding: 3vw;
+  gap: 15vw;
+}
+.child {
+  height: 120vh;
+  width: 40%;
+  background-color: #f7f7f7;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+}
+.child img {
+  height: 90%;
+  object-fit: cover;
+  width: 100%;
+  position: relative;
+  z-index: 5;
+}
+.child h1 {
+  color: black;
+  font-size: 20px;
+  font-family: "Overpass";
+  z-index: 3;
+}
+.child h5 {
+  font-size: 10px;
+  font-family: "Overpass";
+  z-index: 3;
+}
+/* page4 */
+#page4{
+  min-height: 80vh;
+  width:100%;
+  /* background-color: black; */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  background-color: #f7f7f7;
+}
+#page4 h1{
+  color:#fff;
+  font-family: futura;
+  padding: 10px;
+  color: black;
+  font-size: 4vw;
+  width: 90%;
+}
+#page4 h4{
+  color: grey;
+  font-family: futura;
+}
+#page4 button{
+  width: 16vw;
+  padding: 20px;
+  margin: 30px 0 30px 0;
+  font-size: 2vw;
+  font-family: FUTURA;
+  border-radius: 20px;
+      background: rgba(0,0,0,0.55);
+    color:#fff;
+
+    border:1px solid rgba(255,255,255,0.25);
+    backdrop-filter: blur(40px);
+
+    border-radius:100px;
+
+    box-shadow:
+    0 10px 40px rgba(0,0,0,0.18),
+    inset 0 0 20px rgba(255,255,255,0.08);
+}
+/* page5 */
+#page5{
+  min-height: 85vh;
+  width: 100%;
+}
+.page5-part1{
+   display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 90px;
+}
+#page5 i{
+  font-size: 80px;
+  padding: 1vw;
+  
+}
+.page5-part2 h1{
+  font-size: 15vw;
+  font-family: "Overpass";
+}
+.page5-part2 p{
+  padding: 0 0 0 10px;
+  font-family: "Overpass";
+}
+/* responsiveness */
+@media screen and (max-width: 600px) {
+  .page1 {
+    min-height: 80vh;
+    padding: 0 1vw;
+    padding-top: 30vh;
+  }
+
+  .page1 h1,
+  span {
+    font-size: 18vw;
+    font-weight: 500;
+    letter-spacing: -4px;
+  }
+
+  #video-container {
+    height: 35vh;
+    padding: 0 3vw;
+    margin-top: 2vw;
+  }
+
+  .play {
+    padding: 5vw;
+    position: fixed;
+    font-weight: 100;
+    opacity: 1;
+    scale: 1;
+    z-index: 10;
+    top: 50%;
+    left: 45%;
+    opacity: 1 !important;
+    scale: 1 !important;
+    transform: translate(-50%, -50%);
+  }
+  #page2 {
+    height: 300vh;
+    flex-direction: column;
+    gap: 5vw;
+    padding: 8vw 3vw;
+  }
+  .elem-page2 {
+    width: 100%;
+    overflow: hidden;
+  }
+  .elem-page2 img {
+    width: 100vw;
+    object-fit: cover;
+    scale: 1.2;
+  }
+
+  .columns {
+    height: 50px;
+    width: 80vw;
+    border-radius: 20px;
+  }
+
+  #page3 {
+    min-height: 40vh;
+    width: 100%;
+    padding: 5vw 3vw;
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .child {
+    height: 55vh;
+    width: calc(50% - 10px);
+    background-color: #f7f7f7;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .child img {
+    height: 50%;
+    width: 90%;
+    object-fit: contain;
+  }
+
+  .child h1 {
+    font-size: 15px;
+  }
+
+  .child h5 {
+    font-size: 13px;
+  }
+
+  .content {
+    min-height: 40vh;
+    width: 100%;
+    gap: 5px;
+    flex-wrap: wrap;
+    justify-content: center;
+    background-color: #f7f7f7;
+  }
+  .content h1 {
+    height: 100%;
+    padding: 10px 65px;
+    width: 1900px;
+    font-family: futura;
+    font-size: 30px;
+  }
+  .content h3 {
+    padding: 40px 40px 10px 40px;
+    font-size: 15px;
+    width: 150px;
+    display: inline-block;
+    text-decoration: underline;
+    font-family: "Overpass";
+    border-bottom: 1px solid transparent;
+  }
+  #part2 {
+    gap: 5px;
+    font-size: 5px;
+  }
+  #part2 a {
+    opacity: 0;
+  }
+  .part2nav {
+    gap: 30px;
+    font-size: 20px;
+    height: 30px;
+    padding: 0px 15px;
+    margin-bottom: 5px;
+  }
+  .blackMenu-part3 {
+  height: 80vh;
+  display: flex;
+  width: 30vw;
+  flex-direction: column;
+  align-items: flex-end;
+  /* justify-content: center; */
+  position: relative;
+  right: 67vw;
+  margin-left: 30vw;
+  font-size: 10px;
+}
+.blackMenu-part2-subpart1 {
+  display: flex;
+  padding: 20px;
+  gap: 1vw;
+  flex-direction: column;
+    margin-bottom: 0.5vw;
+}
+#page4{
+  min-height: 20vh;
+}
+#page4 h1{
+  color:#fff;
+  font-family: futura;
+  padding: 6vw;
+  color: black;
+  font-size: 4vw;
+  width: 100%;
+}
+#page4 button{
+  width: 20vw;
+  padding: 10px;
+  margin: 30px 0 30px 0;
+  font-size: 2vw;
+  font-family: FUTURA;
+  border-radius: 20px;
+      background: rgba(0,0,0,0.55);
+    color:#fff;
+
+    border:1px solid rgba(255,255,255,0.25);
+    backdrop-filter: blur(40px);
+
+    border-radius:100px;
+
+    box-shadow:
+    0 10px 40px rgba(0,0,0,0.18),
+    inset 0 0 20px rgba(255,255,255,0.08);
+}
+#page5{
+  min-height: 45vh;
+  width: 100%;
+}
+#page5 i{
+  font-size: 10vw;
+  padding: 1vw;
+  
+}
+}
+@media screen and (width:820px) {
+    .blackMenu-part3 {
+  margin-left: 5vw;
+}
+}
+@media screen and (width:768px) {
+  .blackMenu-part3{
+    margin-left: 2vw;
+  }
+}
+@media (hover:hover){
+
+  .columns:hover {
+    height: 140px;
+  }
+
+  .columns:hover p {
+    opacity: 1;
+  }
+
+}
+.columns.active {
+
+  height: 50vw;
+
+}
+
+
+.columns.active p {
+
+  opacity: 1;
+
+}
